@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Terakhir — a tiny point-and-click</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <header id="gameHeader">
+      <div>
+        <h1 id="gameTitle">Lentera Terakhir</h1>
+        <p id="gameSubtitle">a tiny point-and-click about a light that must come back</p>
+      </div>
+      <div id="headerBtns">
+        <button id="restartBtn" type="button" title="Restart the game (R)">Restart</button>
+        <button id="muteBtn" type="button">Sound: on</button>
+      </div>
+    </header>
+
+    <div id="objectiveBar" aria-label="Tonight's tasks">
+      <span id="objectiveLabel">Tonight:</span>
+      <ol id="objectiveList">
+        <li data-step="oil"><span class="obj-dot"></span>Oil the lantern</li>
+        <li data-step="door"><span class="obj-dot"></span>Unlock the lamp room</li>
+        <li data-step="light"><span class="obj-dot"></span>Light the lantern</li>
+      </ol>
+    </div>
+
+    <div id="sceneWrap">
+      <svg id="sceneSvg" viewBox="0 0 1280 720" role="img"
+           aria-label="A lighthouse keeper's cottage porch at dusk, with a brass lantern, a sleeping cat and a locked lamp-room door"></svg>
+      <div id="cursorLabel" aria-hidden="true"></div>
+
+      <div id="titleScreen">
+        <img id="titleEmblem" src="assets/icons/lantern.svg" alt="" aria-hidden="true">
+        <h2>Lentera<br>Terakhir</h2>
+        <p id="titleStory">The lantern on the point went out at the worst tide.
+          Oil it, unlock the lamp room, find the flint — and bring the light
+          back before dark.</p>
+        <button id="playBtn" type="button">Play</button>
+        <div id="howTo">
+          <div><span class="how-num">1</span>Click the scene to look at things.</div>
+          <div><span class="how-num">2</span>Click an inventory item, then click the scene to use it there.</div>
+          <div><span class="how-num">3</span>Tab cycles hotspots · Enter uses one · 1–3 pick items · R restarts</div>
+        </div>
+        <p id="titleCredits">Icons by Delapouite &amp; Lorc · game-icons.net · CC BY 3.0 — scene, characters and music made for this game</p>
+      </div>
+
+      <div id="winScreen" role="status">
+        <img id="winEmblem" src="assets/icons/lantern.svg" alt="" aria-hidden="true">
+        <h2>The light is back!</h2>
+        <p id="winLine">Every boat can find its way home tonight.</p>
+        <p id="winFish"></p>
+        <div id="winStats">
+          <span><strong id="statTime">0:00</strong>time</span>
+          <span><strong id="statClicks">0</strong>clicks</span>
+          <span><strong id="statMilo">—</strong>Milo</span>
+        </div>
+        <button id="playAgain" type="button">Play again (R)</button>
+      </div>
+    </div>
+
+    <div id="bottomBar">
+    <section id="dialogueBox" aria-live="polite">
+      <span id="dialoguePortrait" aria-hidden="true"></span>
+      <div id="dialogueCol">
+        <span id="dialogueSpeaker">Mira</span>
+        <p id="dialogueText"></p>
+      </div>
+    </section>
+
+    <section id="inventoryBar" aria-label="Inventory">
+      <span id="inventoryLabel">Inventory</span>
+      <div id="inventoryStrip"></div>
+    </section>
+    </div>
+
+    <p id="hintLine">Click the scene to look around. Tab cycles hotspots, Enter uses one, 1–3 pick an item, H hints.</p>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

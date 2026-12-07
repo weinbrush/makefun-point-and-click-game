@@ -1,0 +1,496 @@
+/* Lentera Terakhir — the look: dusk colours, a title screen, an objective
+   tracker, a warm dialogue box with speaker portraits, an inventory strip
+   with real icons, pulsing hotspot rings, and a win screen. No web fonts,
+   no network: every picture is inline SVG or a bundled file under game/. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #12242e;
+  color: #f3e8cf;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game {
+  width: min(1280px, 100vw);
+  height: 100vh;
+  margin: 0 auto;
+  padding: 8px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  touch-action: manipulation;
+}
+
+#gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex: none;
+}
+
+#gameTitle {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: #ffd97a;
+}
+
+#gameSubtitle {
+  margin: 2px 0 6px;
+  font-style: italic;
+  color: #c9b98f;
+  font-size: 14px;
+}
+
+#headerBtns { display: flex; gap: 8px; flex: none; }
+
+#muteBtn, #restartBtn {
+  background: #24404e;
+  color: #f3e8cf;
+  border: 1px solid #4a6a78;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+#muteBtn:hover, #restartBtn:hover { border-color: #ffd97a; }
+
+/* Objective tracker: three small jobs, ticked off as the story solves them. */
+#objectiveBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 6px 14px;
+  margin-bottom: 8px;
+  background: #1a3240;
+  border: 1px solid #33505e;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#objectiveLabel { color: #ffd97a; font-weight: bold; white-space: nowrap; }
+
+#objectiveList {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#objectiveList li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c9d6d8;
+  white-space: nowrap;
+}
+
+#objectiveList .obj-dot {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid #7fa3ab;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+#objectiveList li.done { color: #ffe9b0; text-decoration: line-through; text-decoration-color: #c98f2e; }
+#objectiveList li.done .obj-dot {
+  background: #ffd97a;
+  border-color: #ffd97a;
+  box-shadow: 0 0 8px #ffd97a88;
+}
+
+#sceneWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 3px solid #4a3220;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1d3a4d;
+  margin-bottom: 8px;
+}
+
+#sceneSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- scene life: twinkling stars, drifting clouds, bobbing Mira,
+   a blinking keeper, a wagging cat tail, breathing waves, fireflies. ---- */
+#sceneSvg .star { animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+
+#sceneSvg .cloud { animation: drift 55s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
+
+#sceneSvg .wave { animation: waveShift 5s ease-in-out infinite alternate; }
+@keyframes waveShift { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+
+#sceneSvg .firefly { animation: floaty 6s ease-in-out infinite; }
+@keyframes floaty {
+  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  30% { transform: translate(10px, -14px); opacity: 1; }
+  60% { transform: translate(-8px, -6px); opacity: 0.5; }
+}
+
+#sceneSvg #mira { animation: bob 3.4s ease-in-out infinite; transform-box: fill-box; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+#sceneSvg .mira-eyes { animation: blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(0.12); } }
+
+#sceneSvg #miloTail {
+  animation: wag 2.4s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 966px 552px;
+}
+@keyframes wag { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(7deg); } }
+
+#sceneSvg #moonHalo { animation: moonPulse 7s ease-in-out infinite; }
+@keyframes moonPulse { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.34; } }
+
+/* Hotspot rings: a slow pulse says "you can use this". */
+#sceneSvg .hotspot .ring {
+  animation: pulse 2.4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+#sceneSvg .hotspot:hover .ring { stroke-width: 5; }
+#sceneSvg .hotspot.focused .ring {
+  stroke: #ffffff;
+  stroke-width: 5;
+  animation: none;
+  opacity: 1;
+}
+
+#sceneSvg .hotspot-label { opacity: 0; transition: opacity 0.15s; }
+#sceneSvg .hotspot:hover .hotspot-label,
+#sceneSvg .hotspot.focused .hotspot-label,
+body.show-labels #sceneSvg .hotspot-label,
+body.touch #sceneSvg .hotspot-label { opacity: 1; }
+
+#sceneSvg .hotspot-label text {
+  paint-order: stroke;
+  stroke: #22303a;
+  stroke-width: 4px;
+}
+
+/* The floating cursor label that names what the mouse is over. */
+#cursorLabel {
+  position: fixed;
+  display: none;
+  max-width: 320px;
+  padding: 5px 10px;
+  background: rgba(20, 32, 40, 0.92);
+  color: #ffe9b0;
+  border: 1px solid #ffd97a;
+  border-radius: 6px;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 20;
+}
+#cursorLabel.show { display: block; }
+
+/* ---- title screen: the front door of the game. ---- */
+#titleScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  overflow-y: auto;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(18, 36, 46, 0.88), rgba(29, 58, 77, 0.82) 55%, rgba(36, 22, 8, 0.9));
+  z-index: 10;
+}
+
+#titleEmblem {
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 0 18px rgba(255, 217, 122, 0.55));
+}
+
+#titleScreen h2 {
+  margin: 0;
+  font-size: 58px;
+  line-height: 0.95;
+  letter-spacing: 2px;
+  color: #ffd97a;
+  text-shadow: 0 3px 0 #7a4a14, 0 0 32px rgba(255, 217, 122, 0.35);
+}
+
+#titleStory {
+  max-width: 520px;
+  margin: 2px 0 4px;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #f3e8cf;
+}
+
+#playBtn {
+  min-height: 56px;
+  min-width: 220px;
+  padding: 12px 34px;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #241608;
+  background: linear-gradient(180deg, #ffd97a, #d9a441);
+  border: 2px solid #ffe9b0;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #7a4a14, 0 8px 24px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+#playBtn:hover { filter: brightness(1.07); }
+#playBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a4a14; }
+
+#howTo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
+  padding: 12px 16px;
+  background: rgba(20, 32, 40, 0.75);
+  border: 1px solid #4a6a78;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+#howTo div { display: flex; gap: 10px; align-items: baseline; }
+.how-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  background: #c98f2e;
+  color: #241608;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#titleCredits { margin: 2px 0 0; font-size: 12px; color: #9db3b8; }
+
+/* ---- win screen: the light is back. ---- */
+#winScreen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(18, 36, 46, 0.72);
+  z-index: 10;
+}
+body.won #winScreen { display: flex; }
+
+#winEmblem {
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 0 22px rgba(255, 217, 122, 0.8));
+}
+
+#winScreen h2 {
+  margin: 0;
+  font-size: 40px;
+  color: #ffd97a;
+  text-shadow: 0 0 28px rgba(255, 217, 122, 0.5);
+}
+
+#winLine { margin: 0; font-size: 18px; font-style: italic; }
+#winFish { margin: 0; font-size: 15px; color: #ffe9b0; }
+
+#winStats {
+  display: flex;
+  gap: 26px;
+  margin: 6px 0 8px;
+}
+#winStats span { display: flex; flex-direction: column; font-size: 13px; color: #c9b98f; }
+#winStats strong { font-size: 24px; color: #f3e8cf; }
+
+#playAgain {
+  min-height: 52px;
+  padding: 10px 28px;
+  background: #c98f2e;
+  color: #241608;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 #7a4a14;
+  cursor: pointer;
+}
+#playAgain:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a4a14; }
+
+/* Dialogue + inventory share one bottom bar, so both fit in a 720px shot. */
+#bottomBar {
+  display: flex;
+  gap: 10px;
+  flex: none;
+  align-items: stretch;
+}
+
+/* Dialogue: a warm box under the scene, with a portrait of who is speaking. */
+#dialogueBox {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  background: #f3e8cf;
+  color: #2e2018;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#dialoguePortrait {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #c98f2e;
+  background: #2e4a58;
+  display: inline-flex;
+}
+#dialoguePortrait svg { width: 100%; height: 100%; }
+
+#dialogueCol { min-width: 0; flex: 1; }
+
+#dialogueSpeaker {
+  display: block;
+  font-weight: bold;
+  color: #8a5a14;
+  font-size: 14px;
+}
+
+#dialogueText { margin: 0; font-size: 18px; line-height: 1.35; }
+#dialogueText.typing::after {
+  content: '▌';
+  color: #c98f2e;
+  animation: caret 0.7s steps(1) infinite;
+}
+@keyframes caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Inventory: a strip of slots beside the dialogue, with real icons. */
+#inventoryBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #24404e;
+  border: 1px solid #4a6a78;
+  border-radius: 10px;
+}
+
+#inventoryLabel {
+  font-weight: bold;
+  color: #ffd97a;
+  white-space: nowrap;
+}
+
+#inventoryStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  background: #17313d;
+  color: #f3e8cf;
+  border: 2px solid #4a6a78;
+  border-radius: 8px;
+  padding: 6px 12px 6px 8px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.inv-slot:hover { border-color: #ffd97a; }
+.inv-slot.selected {
+  border-color: #ffd97a;
+  background: #3a2c10;
+  box-shadow: 0 0 0 2px #ffd97a55, 0 0 14px #ffd97a44;
+}
+
+.inv-icon { display: inline-flex; }
+.inv-img { width: 40px; height: 40px; display: block; }
+
+.inv-empty {
+  color: #9db3b8;
+  font-style: italic;
+  font-size: 14px;
+}
+
+#hintLine {
+  margin: 8px 2px 0;
+  color: #9db3b8;
+  font-size: 13px;
+  flex: none;
+}
+
+/* Phones and narrow windows: stack the bottom bar, grow the tap targets. */
+@media (max-width: 760px) {
+  #game { padding: 6px 8px 8px; }
+  #gameTitle { font-size: 20px; }
+  #gameSubtitle { display: none; }
+  #muteBtn, #restartBtn { padding: 8px 10px; }
+  #objectiveBar { font-size: 12px; padding: 5px 10px; gap: 8px; }
+  #objectiveList { gap: 10px; }
+  #sceneWrap { min-height: 300px; }
+  #bottomBar { flex-direction: column; }
+  #dialogueText { font-size: 16px; }
+  #dialoguePortrait { width: 48px; height: 48px; }
+  #inventoryBar { width: 100%; }
+  .inv-slot { min-height: 56px; flex: 1; justify-content: flex-start; }
+  #titleScreen h2 { font-size: 40px; }
+  #titleStory { font-size: 15px; }
+  #titleEmblem { width: 64px; height: 64px; }
+  #winScreen h2 { font-size: 30px; }
+  #hintLine { font-size: 12px; }
+}
+
+/* In shot mode the page must fit 1280x720 exactly: the hint line goes away,
+   the title and win screens stay hidden, and the header and bottom bar
+   tighten so the scene fills more of the frame. */
+body.shot-mode #hintLine { display: none; }
+body.shot-mode #gameSubtitle { display: none; }
+body.shot-mode #titleScreen { display: none !important; }
+body.shot-mode #winScreen { display: none !important; }
+body.shot-mode #game { padding: 4px 16px 6px; }
+body.shot-mode #gameTitle { font-size: 22px; }
+body.shot-mode #objectiveBar { padding: 4px 12px; margin-bottom: 6px; font-size: 13px; }
+body.shot-mode #dialogueBox { padding: 7px 14px; }
+body.shot-mode #dialogueText { font-size: 17px; }
+body.shot-mode #inventoryBar { padding: 6px 10px; }
+body.shot-mode .inv-slot { padding: 4px 10px 4px 6px; font-size: 14px; min-height: 48px; }
